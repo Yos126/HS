@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HS.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:HS.Pages"
+    Title="Health Assistant"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:LoginPage}"
+        Route="Login" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:RegisterPage}"
+        Route="Register" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:ProfileSetupPage}"
+        Route="ProfileSetup" />
+
+    <TabBar Route="MainTabs">
+        <ShellContent
+            Title="Home"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate pages:HomePage}"
+            Route="Home" />
+        <ShellContent
+            Title="Weight"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate pages:WeightPage}"
+            Route="Weight" />
+        <ShellContent
+            Title="Profile"
+            Icon="dotnet_bot.png"
+            ContentTemplate="{DataTemplate pages:ProfilePage}"
+            Route="Profile" />
+    </TabBar>
+
+</Shell>

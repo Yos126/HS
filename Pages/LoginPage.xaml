@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Login"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="24" VerticalOptions="Center">
+            <Label Text="Login" FontSize="24" FontAttributes="Bold" Margin="0,0,0,16" />
+            
+            <VerticalStackLayout Spacing="12" HorizontalOptions="Center" Margin="0,20,0,32">
+                <Border Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}" 
+                        WidthRequest="80" HeightRequest="80" StrokeThickness="1" HorizontalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="40" /></Border.StrokeShape>
+                    <Label Text="👤" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Text="Health Assistant" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="Track weight &amp; calories." FontSize="14" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Entry Placeholder="name@example.com" Text="{Binding Email}" Keyboard="Email" 
+                   ReturnCommand="{Binding LoginCommand}"
+                   BackgroundColor="{StaticResource Gray100}" />
+            <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" 
+                   ReturnCommand="{Binding LoginCommand}"
+                   BackgroundColor="{StaticResource Gray100}" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="0" Margin="0,-8,0,0">
+                <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                    <CheckBox IsChecked="{Binding RememberMe}" VerticalOptions="Center" Color="{StaticResource Primary}" />
+                    <Label Text="Remember me" FontSize="14" VerticalOptions="Center" TextColor="{StaticResource Gray600}" />
+                </HorizontalStackLayout>
+                <Label Grid.Column="1" Text="Forgot password?" FontSize="14" TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" 
+                   HorizontalOptions="Center" FontSize="12" />
+            
+            <Button Text="Log in" Command="{Binding LoginCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    FontSize="16" HeightRequest="48" CornerRadius="8"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Button Text="Create an account" Command="{Binding GoToRegisterCommand}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
+                    FontSize="14" BorderWidth="1" BorderColor="{StaticResource Primary}"
+                    HeightRequest="44" CornerRadius="8" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

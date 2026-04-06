@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.ProfileEditPage"
+             x:DataType="vm:ProfileEditViewModel"
+             Title="Edit Profile">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="Nickname" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="Nickname" Text="{Binding Nickname}" />
+            <Label Text="Height (cm)" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="e.g. 170" Text="{Binding HeightText}" Keyboard="Numeric" />
+            <Label Text="Birth date" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <DatePicker Date="{Binding BirthDate}" Format="dd MMM yyyy" FontSize="16"
+                        MinimumDate="{Binding BirthDateMinimum}" MaximumDate="{Binding BirthDateMaximum}" />
+            <Label Text="Gender" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Picker Title="Select gender" SelectedItem="{Binding Gender}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Male</x:String>
+                        <x:String>Female</x:String>
+                        <x:String>Other</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+            <Button Text="Save" Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Register">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+            <Label Text="Register" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Nickname *" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="Enter nickname (shown on home)" Text="{Binding Nickname}" Keyboard="Default" ReturnCommand="{Binding RegisterCommand}" />
+            <Label Text="Email *" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" ReturnCommand="{Binding RegisterCommand}" />
+            <Label Text="Password *" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True" ReturnCommand="{Binding RegisterCommand}" />
+            <Label Text="Password requirements" FontSize="12" TextColor="{StaticResource Gray500}" FontAttributes="Bold" />
+            <VerticalStackLayout Spacing="4">
+                <Label Text="• At least 8 characters"
+                       FontSize="12"
+                       TextColor="{Binding LengthRequirementMet, Converter={StaticResource BoolToRequirementColorConverter}}" />
+                <Label Text="• Contains uppercase letter"
+                       FontSize="12"
+                       TextColor="{Binding HasUpperCaseRequirementMet, Converter={StaticResource BoolToRequirementColorConverter}}" />
+                <Label Text="• Contains lowercase letter"
+                       FontSize="12"
+                       TextColor="{Binding HasLowerCaseRequirementMet, Converter={StaticResource BoolToRequirementColorConverter}}" />
+            </VerticalStackLayout>
+            <Label Text="Confirm password *" FontSize="12" TextColor="{StaticResource Gray500}" />
+            <Entry Placeholder="Confirm password" Text="{Binding ConfirmPassword}" IsPassword="True" ReturnCommand="{Binding RegisterCommand}" />
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" HorizontalOptions="Center" />
+            <Button Text="Create account" Command="{Binding RegisterCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+            <Label Text="Already have an account? Sign in"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

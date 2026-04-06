@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.WeightPage"
+             x:DataType="vm:WeightViewModel"
+             Title="Weight"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24">
+            <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                    Padding="20" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Today" FontSize="16" FontAttributes="Bold" />
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label Text="{Binding WeightDisplayText}" FontSize="32" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding LastUpdatedText}" FontSize="12" TextColor="{StaticResource Gray500}"
+                           IsVisible="{Binding HasLastUpdated}" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Button Text="−" FontSize="20" FontAttributes="Bold" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Gray600}" Command="{Binding DecrementWeightCommand}"
+                                    Padding="8" WidthRequest="48" HeightRequest="44" />
+                        </Border>
+                        <Border Grid.Column="1" Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Entry Text="{Binding WeightInputText}" Keyboard="Numeric" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalOptions="Center"
+                                   Placeholder="0.0" />
+                        </Border>
+                        <Border Grid.Column="2" Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Button Text="+" FontSize="20" FontAttributes="Bold" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Gray600}" Command="{Binding IncrementWeightCommand}"
+                                    Padding="8" WidthRequest="48" HeightRequest="44" />
+                        </Border>
+                    </Grid>
+                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Border Stroke="{Binding UseKg, Converter={StaticResource BoolToPillStyleConverter}, ConverterParameter=kg}"
+                                BackgroundColor="{Binding UseKg, Converter={StaticResource BoolToPillStyleConverter}, ConverterParameter=kg_bg}"
+                                Padding="16,8" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                            <Button Text="kg" FontSize="14" FontAttributes="Bold" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Gray600}" Command="{Binding SetKgCommand}"
+                                    Padding="12,4" />
+                        </Border>
+                        <Border Stroke="{Binding UseKg, Converter={StaticResource BoolToPillStyleConverter}, ConverterParameter=lb}"
+                                BackgroundColor="{Binding UseKg, Converter={StaticResource BoolToPillStyleConverter}, ConverterParameter=lb_bg}"
+                                Padding="16,8" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                            <Button Text="lb" FontSize="14" FontAttributes="Bold" BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Gray600}" Command="{Binding SetLbCommand}"
+                                    Padding="12,4" />
+                        </Border>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                    Padding="20" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Goal" FontSize="16" FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Goal weight" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Entry Text="{Binding GoalWeightText}" Keyboard="Numeric" Placeholder="e.g. 68.0 kg" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Target date" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <DatePicker Date="{Binding TargetDate}" Format="dd MMM"
+                                        FontSize="16" BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Remaining to goal" FontSize="12" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding ProgressStatusText}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}" IsVisible="{Binding HasProgressStatus}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+
+            <Button Text="Save" Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White"
+                    FontSize="18" FontAttributes="Bold"
+                    CornerRadius="12" HeightRequest="52"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

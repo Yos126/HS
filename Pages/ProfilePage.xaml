@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="Profile"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24">
+            <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                    Padding="20" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border Grid.Column="0" WidthRequest="64" HeightRequest="64"
+                                Stroke="{StaticResource Primary}" StrokeThickness="2"
+                                Padding="0" BackgroundColor="{StaticResource Gray100}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="32" /></Border.StrokeShape>
+                            <Label Text="👤" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label Text="{Binding DisplayName}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding UserEmail}" FontSize="14" TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Grid.Column="0" Text="Edit profile" Command="{Binding EditProfileCommand}"
+                                BackgroundColor="White" TextColor="{StaticResource Gray900}"
+                                BorderColor="{StaticResource Gray200}" BorderWidth="1"
+                                CornerRadius="8" />
+                        <Button Grid.Column="1" Text="Log out" Command="{Binding LogoutCommand}"
+                                BackgroundColor="White" TextColor="Red"
+                                BorderColor="{StaticResource Gray200}" BorderWidth="1"
+                                CornerRadius="8" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                    Padding="20" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Health Summary" FontSize="18" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <Border Grid.Column="0" Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding CurrentWeightText}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                <Label Text="Current Weight" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding DailyTargetText}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                <Label Text="Daily Target" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                                Padding="12" StrokeThickness="1">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding RemainingWeightText}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                <Label Text="Remaining" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="{StaticResource Gray200}" BackgroundColor="White"
+                    Padding="20" StrokeThickness="1">
+                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Preferences" FontSize="18" FontAttributes="Bold" />
+                    <Border Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                            Padding="16,12" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="{Binding GoalDisplayText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Edit" TextColor="{StaticResource Primary}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding EditGoalCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                    <Border Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                            Padding="16,12" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="{Binding UnitsDisplayText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Edit" TextColor="{StaticResource Primary}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding EditUnitsCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                    <Border Stroke="{StaticResource Gray200}" BackgroundColor="{StaticResource Gray100}"
+                            Padding="16,12" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="{Binding NotificationsDisplayText}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Edit" TextColor="{StaticResource Primary}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding EditNotificationsCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

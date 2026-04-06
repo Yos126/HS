@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HS.ViewModels"
+             x:Class="HS.Pages.ProfileSetupPage"
+             x:DataType="vm:ProfileSetupViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Profile Setup">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+            <Label Text="Welcome to Health Assistant" FontSize="22" FontAttributes="Bold" />
+            <Label Text="Set up your basic profile for better calorie &amp; food recommendations" 
+                   FontSize="14" TextColor="{StaticResource Gray500}" />
+
+            <Label Text="Step 1 of 1" FontSize="12" TextColor="{StaticResource Gray400}" Margin="0,8,0,0" />
+
+            <Label Text="Height (cm) *" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="e.g. 170" Text="{Binding HeightText}" Keyboard="Numeric" 
+                   BackgroundColor="{StaticResource Gray100}" />
+
+            <Label Text="Current weight (kg) *" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="e.g. 72.4" Text="{Binding CurrentWeightText}" Keyboard="Numeric" 
+                   BackgroundColor="{StaticResource Gray100}" />
+
+            <Label Text="Target weight (kg)" FontSize="14" FontAttributes="Bold" />
+            <Entry Placeholder="e.g. 68.0" Text="{Binding TargetWeightText}" Keyboard="Numeric" 
+                   BackgroundColor="{StaticResource Gray100}" />
+
+            <Label Text="How often do you exercise? *" FontSize="14" FontAttributes="Bold" />
+            <Picker Title="Select frequency" SelectedItem="{Binding ExerciseFrequency}"
+                    BackgroundColor="{StaticResource Gray100}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Rarely (0-1 days/week)</x:String>
+                        <x:String>Sometimes (2-3 days/week)</x:String>
+                        <x:String>Often (4-5 days/week)</x:String>
+                        <x:String>Very active (6+ days/week)</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding HasError}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,16,0,0">
+                <Button Grid.Column="0" Text="Skip for now" Command="{Binding SkipCommand}"
+                        BackgroundColor="Transparent" TextColor="{StaticResource Gray600}" />
+                <Button Grid.Column="1" Text="Save &amp; Continue" Command="{Binding SaveCommand}"
+                        BackgroundColor="{StaticResource Primary}" TextColor="White" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

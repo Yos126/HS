@@ -1,0 +1,34 @@
+## Ignore Visual Studio temporary files, build results
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.env
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache
+.vs/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+
+# AI / IDE metadata
+.claude/
+.cursor/
+
+# Others
+*.dbmdl
+*.pfx
+*.publishsettings
+node_modules/
